@@ -1,0 +1,35 @@
+# Problema 1: Evaluación del nivel de compromiso de sesiones de clientes
+# Formato por fila: [ID del Cliente, Duración de la sesión (segundos), Número de clics]
+
+sesiones = [
+    ["CLI-001", 240, 12],  # Alto (>180s y >8 clics)
+    ["CLI-002", 45, 6],     # Bajo (<60s)
+    ["CLI-003", 120, 2],    # Bajo (<3 clics)
+    ["CLI-004", 150, 5],    # Medio
+    ["CLI-005", 190, 4],    # Medio
+]
+
+
+def clasificar_compromiso(duracion, clics):
+    """Calcula la clasificación de compromiso según duración y clics."""
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+
+def mostrar_informe(matriz_sesiones):
+    """Lista el ID de cada cliente junto con su clasificación final."""
+    print("INFORME DE NIVEL DE COMPROMISO DE SESIONES")
+    print("-" * 42)
+    for sesion in matriz_sesiones:
+        id_cliente = sesion[0]
+        duracion = sesion[1]
+        clics = sesion[2]
+        nivel = clasificar_compromiso(duracion, clics)
+        print(f"Cliente: {id_cliente} | Clasificación: {nivel}")
+
+
+mostrar_informe(sesiones)
